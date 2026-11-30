@@ -33,7 +33,9 @@ function html(d, title) {
 <style>
 @page { size: Letter; margin: 0.5in 0.6in; }
 * { box-sizing: border-box; }
-body { margin: 0; color: #000; font: ${PT}pt/1.16 "Times New Roman", Times, serif; }
+body { margin: 0; color: #000; font: ${PT}pt/1.16 "Times New Roman", Times, serif;
+  font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+/* No ligatures: newer Chrome prints "ffi" as one glyph, and ATS text extraction then reads "Officer" as "Of icer". */
 h1 { margin: 0 0 2pt; text-align: center; font-size: ${PT + 7}pt; letter-spacing: .5pt; }
 .contact { margin: 0 0 2pt; text-align: center; font-size: ${PT - 1}pt; }
 h2 { margin: 6pt 0 2pt; padding-bottom: 1pt; border-bottom: .75pt solid #000; font-size: ${PT}pt; text-transform: uppercase; letter-spacing: .6pt; }
