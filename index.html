@@ -47,11 +47,11 @@
 <!-- Fonts start downloading with the stylesheet instead of after it (same two as paper.html). -->
 <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261121a">
-<link rel="stylesheet" href="paper.css?v=20261121a">
+<link rel="stylesheet" href="style.css?v=20261222a">
+<link rel="stylesheet" href="paper.css?v=20261222a">
 <!-- Not deferred on purpose: applies saved theme before first paint so colors never flash. -->
 <script src="prefs.js?v=20261119v"></script>
-<script src="main.js?v=20261121a" defer></script>
+<script src="main.js?v=20261222a" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
@@ -106,6 +106,7 @@
   <!-- Name hover effect: data-fx="flip" (card flip), "shimmer" (gold sheen + embers), or "flip shimmer" for both -->
   <a class="tb-name" href="#top" aria-label="Theodore Garcia, back to top" data-fx="shimmer"><span class="mono" aria-hidden="true"><span class="mono-card"><span class="mono-front">TG</span><span class="mono-back">GRC</span></span></span><span class="tb-full" aria-hidden="true"><span class="tb-real">Theodore Garcia</span><span class="tb-alt">GRC · Cloud · AI</span></span></a>
   <p class="floor" aria-live="polite"><span class="floor-label">Floor</span><b id="floor-num">1</b><span class="floor-name" id="floor-name">Start</span></p>
+  <nav class="tb-nav" aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
   <div class="tb-icons">
     <button type="button" class="icon-btn" id="open-map" aria-haspopup="dialog" aria-controls="mapdlg" title="Map (M)"><i class="ic" style="--src:url(img/icons/ui-map.svg)"></i><span class="visually-hidden">Open map</span></button>
     <button type="button" class="icon-btn" id="open-settings" aria-expanded="false" aria-controls="settings" title="Settings"><i class="ic" style="--src:url(img/icons/ui-settings.svg)"></i><span class="visually-hidden">Settings</span></button>
@@ -134,9 +135,9 @@
         <a class="mnode" href="#notes"><img class="mapic" src="img/paper/map-rest.svg" alt=""><span>Rest · Writeups &amp; Notes</span></a>
         <a class="mnode" href="#stack"><img class="mapic" src="img/paper/map-shop.svg" alt=""><span>Shop · Stack</span></a>
         <a class="mnode" href="#certifications"><img class="mapic" src="img/paper/map-treasure.svg" alt=""><span>Treasure · Certs</span></a>
-        <a class="mnode" href="#projects"><img class="mapic" src="img/paper/map-elite.svg" alt=""><span>Elite · Projects</span></a>
-        <a class="mnode" href="#experience"><img class="mapic" src="img/paper/map-event.svg" alt=""><span>Event · Experience</span></a>
         <a class="mnode" href="#education"><img class="mapic" src="img/paper/map-education.svg" alt=""><span>Education</span></a>
+        <a class="mnode" href="#experience"><img class="mapic" src="img/paper/map-event.svg" alt=""><span>Event · Experience</span></a>
+        <a class="mnode" href="#projects"><img class="mapic" src="img/paper/map-elite.svg" alt=""><span>Elite · Projects</span></a>
         <a class="mnode" href="#top"><img class="mapic" src="img/paper/map-start.svg" alt=""><span>Start</span></a>
     </div>
     <!-- Ink filter: slightly wobbles the map icons so they look hand-stamped, like the StS map -->
@@ -157,7 +158,7 @@
       <p class="eyebrow whoami" aria-label="whoami"><span class="prompt">theo@cybersec:~$</span> whoami<span class="caret" aria-hidden="true"></span></p>
       <h1 class="name" aria-label="Theodore Garcia"><span aria-hidden="true">Theodore</span> <span aria-hidden="true"><b class="g">G</b>a<b class="g">r</b><b class="g">c</b>ia</span></h1>
       <p class="tagline"><span class="grc">GRC</span><i class="sep" aria-hidden="true"></i><span class="cloud">Cloud Security</span><i class="sep" aria-hidden="true"></i><span class="ai">AI Security</span></p>
-      <p class="hero-cta">Available now for GRC and cloud security internships, part-time or remote · <a href="files/Theodore-Garcia-CV.pdf" download data-file>Download CV</a></p>
+      <p class="hero-cta">Available now for GRC and cloud security internships, part-time or remote</p>
     </header>
 
     <div class="stage">
@@ -166,19 +167,19 @@
       <!-- Logos float around the photo. Hover (or focus) flips one into its card; click jumps to its section.
            main.js puts them on an arch around the photo, and each one bobs on its own timer. -->
       <div class="floaters">
-        <a class="floater" href="#education" aria-label="Dean's Lister, terms 1 to 6. Go to Education"><span class="token"><img src="img/logo-dlsu.svg" alt=""></span><span class="token-label">Dean's Lister</span><article class="card rare power" aria-hidden="true"><span class="cost">1</span><span class="banner">Dean's Lister</span><span class="art"><img src="img/logo-dlsu.svg" alt=""></span><span class="type">Power</span><span class="desc">Terms <em>1–6</em>, every term to date.</span></article></a>
-        <a class="floater" href="#certifications" aria-label="ISC2 Certified in Cybersecurity. Go to Certifications"><span class="token halo"><img src="img/badge-isc2-cc.webp" alt=""></span><span class="token-label">ISC2 CC</span><article class="card rare skill" aria-hidden="true"><span class="cost">1</span><span class="banner">ISC2 CC</span><span class="art"><img src="img/badge-isc2-cc.webp" alt=""></span><span class="type">Skill</span><span class="desc"><em>Certified</em> in Cybersecurity.</span></article></a>
-        <a class="floater" href="#certifications" aria-label="AWS Certified Cloud Practitioner. Go to Certifications"><span class="token"><img src="img/badge-aws-ccp.webp" alt=""></span><span class="token-label">AWS Cloud Practitioner</span><article class="card uncommon skill" aria-hidden="true"><span class="cost">1</span><span class="banner">AWS Cloud Practitioner</span><span class="art"><img src="img/badge-aws-ccp.webp" alt=""></span><span class="type">Skill</span><span class="desc">AWS <em>Certified</em>.</span></article></a>
-        <a class="floater" href="#experience" aria-label="2nd place, ISO CTF 2026. Go to Experience"><span class="token"><img class="sticker" src="img/logo-iso-plain.webp" alt="Information Security Organization, DLSU logo"></span><span class="token-label">ISO CTF · 2nd</span><article class="card rare attack" aria-hidden="true"><span class="cost">2</span><span class="banner">ISO CTF 2026</span><span class="art"><img class="sticker" src="img/logo-iso-plain.webp" alt="Information Security Organization, DLSU logo"><span class="chip">2nd</span></span><span class="type">Attack</span><span class="desc"><em>2nd Place</em>, Uncharted Knowledge CTF.</span></article></a>
+        <a class="floater key" href="#education" aria-label="Dean's Lister, terms 1 to 6. Go to Education"><span class="token"><img src="img/logo-dlsu.svg" alt=""></span><span class="token-label">Dean's Lister</span><article class="card rare power" aria-hidden="true"><span class="cost">1</span><span class="banner">Dean's Lister</span><span class="art"><img src="img/logo-dlsu.svg" alt=""></span><span class="type">Power</span><span class="desc">Terms <em>1–6</em>, every term to date.</span></article></a>
+        <a class="floater key" href="#certifications" aria-label="ISC2 Certified in Cybersecurity. Go to Certifications"><span class="token halo"><img src="img/badge-isc2-cc.webp" alt=""></span><span class="token-label">ISC2 CC</span><article class="card rare skill" aria-hidden="true"><span class="cost">1</span><span class="banner">ISC2 CC</span><span class="art"><img src="img/badge-isc2-cc.webp" alt=""></span><span class="type">Skill</span><span class="desc"><em>Certified</em> in Cybersecurity.</span></article></a>
+        <a class="floater key" href="#certifications" aria-label="AWS Certified Cloud Practitioner. Go to Certifications"><span class="token"><img src="img/badge-aws-ccp.webp" alt=""></span><span class="token-label">AWS Cloud Practitioner</span><article class="card uncommon skill" aria-hidden="true"><span class="cost">1</span><span class="banner">AWS Cloud Practitioner</span><span class="art"><img src="img/badge-aws-ccp.webp" alt=""></span><span class="type">Skill</span><span class="desc">AWS <em>Certified</em>.</span></article></a>
+        <a class="floater key" href="#experience" aria-label="2nd place, ISO CTF 2026. Go to Experience"><span class="token"><img class="sticker" src="img/logo-iso-plain.webp" alt="Information Security Organization, DLSU logo"></span><span class="token-label">ISO CTF · 2nd</span><article class="card rare attack" aria-hidden="true"><span class="cost">2</span><span class="banner">ISO CTF 2026</span><span class="art"><img class="sticker" src="img/logo-iso-plain.webp" alt="Information Security Organization, DLSU logo"><span class="chip">2nd</span></span><span class="type">Attack</span><span class="desc"><em>2nd Place</em>, Uncharted Knowledge CTF.</span></article></a>
         <a class="floater" href="#experience" aria-label="Associate VP for Academics, La Salle Computer Society. Go to Experience"><span class="token halo"><img src="img/logo-lscs.webp" alt=""></span><span class="token-label">LSCS</span><article class="card uncommon power" aria-hidden="true"><span class="cost">2</span><span class="banner">LSCS</span><span class="art"><img src="img/logo-lscs.webp" alt=""></span><span class="type">Power</span><span class="desc">10+ events as <em>Associate VP</em> for Academics.</span></article></a>
         <a class="floater" href="#experience" aria-label="Associate for Activities, DLSU ACM Student Chapter. Go to Experience"><span class="token"><img src="img/logo-acm.svg" alt=""></span><span class="token-label">DLSU ACM</span><article class="card common power" aria-hidden="true"><span class="cost">1</span><span class="banner">DLSU ACM</span><span class="art"><img src="img/logo-acm.svg" alt=""></span><span class="type">Power</span><span class="desc"><em>Associate</em> for Activities.</span></article></a>
-        <a class="floater" href="#experience" aria-label="6th in the HackForGov 5 national finals. Go to Experience"><span class="token"><img src="img/logo-hackforgov.webp" alt=""></span><span class="token-label">HackForGov 5 · 6th</span><article class="card rare attack" aria-hidden="true"><span class="cost">3</span><span class="banner">HackForGov 5</span><span class="art"><img src="img/logo-hackforgov.webp" alt=""><span class="chip">6th</span></span><span class="type">Attack</span><span class="desc"><em>6th</em> in the national finals. Excellent Performer, NCR leg.</span></article></a>
+        <a class="floater key" href="#experience" aria-label="6th in the HackForGov 5 national finals. Go to Experience"><span class="token"><img src="img/logo-hackforgov.webp" alt=""></span><span class="token-label">HackForGov 5 · 6th</span><article class="card rare attack" aria-hidden="true"><span class="cost">3</span><span class="banner">HackForGov 5</span><span class="art"><img src="img/logo-hackforgov.webp" alt=""><span class="chip">6th</span></span><span class="type">Attack</span><span class="desc"><em>6th</em> in the national finals. Excellent Performer, NCR leg.</span></article></a>
         <a class="floater" href="#education" aria-label="DOST Merit Scholar. Go to Education"><span class="token"><img src="img/logo-dost.svg" alt=""></span><span class="token-label">DOST Scholar</span><article class="card uncommon power" aria-hidden="true"><span class="cost">1</span><span class="banner">DOST Scholar</span><span class="art"><img src="img/logo-dost.svg" alt=""></span><span class="type">Power</span><span class="desc"><em>Merit</em> scholarship, DOST.</span></article></a>
-        <a class="floater" href="#certifications" aria-label="AWS Certified AI Practitioner. Go to Certifications"><span class="token"><img src="img/badge-aws-aip.webp" alt=""></span><span class="token-label">AWS AI Practitioner</span><article class="card uncommon skill" aria-hidden="true"><span class="cost">1</span><span class="banner">AWS AI Practitioner</span><span class="art"><img src="img/badge-aws-aip.webp" alt=""></span><span class="type">Skill</span><span class="desc">AWS <em>Certified</em>.</span></article></a>
+        <a class="floater key" href="#certifications" aria-label="AWS Certified AI Practitioner. Go to Certifications"><span class="token"><img src="img/badge-aws-aip.webp" alt=""></span><span class="token-label">AWS AI Practitioner</span><article class="card uncommon skill" aria-hidden="true"><span class="cost">1</span><span class="banner">AWS AI Practitioner</span><span class="art"><img src="img/badge-aws-aip.webp" alt=""></span><span class="type">Skill</span><span class="desc">AWS <em>Certified</em>.</span></article></a>
         <a class="floater" href="#projects" aria-label="DarkHole V2 penetration test, 13 findings. Go to Projects"><span class="token"><img class="paper" src="img/paper/skull.svg" alt=""></span><span class="token-label">DarkHole V2</span><article class="card rare attack" aria-hidden="true"><span class="cost">3</span><span class="banner">DarkHole V2</span><span class="art"><img class="paper" src="img/paper/skull.svg" alt=""><span class="chip">13</span></span><span class="type">Attack</span><span class="desc">Findings, <em>2 Critical</em>. 39-page report.</span></article></a>
         <a class="floater" href="#experience" aria-label="15th of 164 teams, Packet Capture CTF. Go to Experience"><span class="token"><img class="sticker" src="img/logo-packetcapture.webp" alt="Packet Capture CTF logo"></span><span class="token-label">Packet Capture · 15th</span><article class="card rare attack" aria-hidden="true"><span class="cost">2</span><span class="banner">Packet Capture</span><span class="art"><img class="sticker" src="img/logo-packetcapture.webp" alt="Packet Capture CTF logo"><span class="chip">15th</span></span><span class="type">Attack</span><span class="desc"><em>15th</em> of 164 teams, top 10%.</span></article></a>
         <a class="floater" href="#experience" aria-label="K17 CTF 2026, top 23 percent. Go to Experience"><span class="token"><img class="paper" src="img/paper/triangular-flag.svg" alt=""></span><span class="token-label">K17 CTF · top 23%</span><article class="card uncommon attack" aria-hidden="true"><span class="cost">2</span><span class="banner">K17 CTF 2026</span><span class="art"><img class="paper" src="img/paper/triangular-flag.svg" alt=""><span class="chip">Top 23%</span></span><span class="type">Attack</span><span class="desc">152nd of 682 teams, <em>SlayTheFlagII</em>.</span></article></a>
-        <a class="floater" href="#experience" aria-label="Associate VP for HR Development, DLSU SPRINT. Go to Experience"><span class="token"><img class="rounded" src="img/logo-sprint-square.webp" alt=""></span><span class="token-label">DLSU SPRINT</span><article class="card uncommon power" aria-hidden="true"><span class="cost">2</span><span class="banner">DLSU SPRINT</span><span class="art"><img src="img/logo-sprint.png" alt=""></span><span class="type">Power</span><span class="desc">30+ members, as <em>Associate VP</em> for HR.</span></article></a>
+        <a class="floater" href="#experience" aria-label="Associate VP for HR Development, DLSU SPRINT. Go to Experience"><span class="token"><img src="img/logo-sprint.webp" alt=""></span><span class="token-label">DLSU SPRINT</span><article class="card uncommon power" aria-hidden="true"><span class="cost">2</span><span class="banner">DLSU SPRINT</span><span class="art"><img src="img/logo-sprint.png" alt=""></span><span class="type">Power</span><span class="desc">30+ members, as <em>Associate VP</em> for HR.</span></article></a>
         <a class="floater" href="#experience" aria-label="Executive for Internal Relations, Computer Studies Government. Go to Experience"><span class="token"><img src="img/logo-csg.webp" alt=""></span><span class="token-label">CCS Government</span><article class="card common power" aria-hidden="true"><span class="cost">1</span><span class="banner">CS Government</span><span class="art"><img src="img/logo-csg.webp" alt=""></span><span class="type">Power</span><span class="desc"><em>Internal Relations</em> executive.</span></article></a>
       </div>
     </div>
@@ -208,246 +209,23 @@
       <div class="pile" aria-hidden="true"><span>6</span></div>
       <div class="hero-orb" aria-hidden="true"><b>3</b><span>Certs</span></div>
       <nav class="hand" aria-label="Jump to a section">
-        <a class="card common skill" href="#education"><span class="cost">0</span><span class="banner">Education</span><span class="art"><img src="img/logo-dlsu.svg" alt=""></span><span class="type">Skill</span><span class="desc">My <em>degree</em> and honors.</span></a>
-        <a class="card uncommon power" href="#experience"><span class="cost">1</span><span class="banner">Experience</span><span class="art"><img src="img/logo-lscs.webp" alt=""></span><span class="type">Power</span><span class="desc"><em>Leadership</em> and CTFs.</span></a>
         <a class="card rare attack" href="#projects"><span class="cost">2</span><span class="banner">Projects</span><span class="art"><img class="paper" src="img/paper/hammer-and-wrench.svg" alt=""></span><span class="type">Attack</span><span class="desc">GRC tools, pentests, <em>real apps</em>.</span></a>
-        <a class="card common skill" href="#stack"><span class="cost">1</span><span class="banner">Stack</span><span class="art"><img class="paper" src="img/paper/toolbox.svg" alt=""></span><span class="type">Skill</span><span class="desc">Frameworks and <em>tools</em>.</span></a>
+        <a class="card uncommon power" href="#experience"><span class="cost">1</span><span class="banner">Experience</span><span class="art"><img src="img/logo-lscs.webp" alt=""></span><span class="type">Power</span><span class="desc"><em>Leadership</em> and CTFs.</span></a>
+        <a class="card common skill" href="#education"><span class="cost">0</span><span class="banner">Education</span><span class="art"><img src="img/logo-dlsu.svg" alt=""></span><span class="type">Skill</span><span class="desc">My <em>degree</em> and honors.</span></a>
         <a class="card rare power" href="#certifications"><span class="cost">1</span><span class="banner">Certifications</span><span class="art"><img src="img/badge-isc2-cc.webp" alt=""></span><span class="type">Power</span><span class="desc">ISC2 and <em>AWS</em>.</span></a>
+        <a class="card common skill" href="#stack"><span class="cost">1</span><span class="banner">Stack</span><span class="art"><img class="paper" src="img/paper/toolbox.svg" alt=""></span><span class="type">Skill</span><span class="desc">Frameworks and <em>tools</em>.</span></a>
         <a class="card common skill" href="#contact"><span class="cost">0</span><span class="banner">Contact</span><span class="art"><img class="paper" src="img/paper/envelope-with-arrow.svg" alt=""></span><span class="type">Skill</span><span class="desc">Open a <em>channel</em>.</span></a>
       </nav>
     </div>
   </section>
 
-  <!-- Education -->
-  <section id="education" class="sec">
-    <header class="sec-head"><p class="act">Origins</p><h2 tabindex="-1">Education</h2></header>
-    <div class="entry">
-      <article class="card rare skill"><span class="cost">4</span><h3 class="banner">De La Salle University</h3><div class="art"><img src="img/logo-dlsu.svg" alt="De La Salle University seal" loading="lazy"></div><span class="type">Skill</span><p class="desc">BS CS, major in <em>Network &amp; Information Security</em>.</p></article>
-      <div class="panel">
-        <h3>De La Salle University</h3>
-        <p class="meta">BS Computer Science, major in Network &amp; Information Security · Manila · 2024 – 2028</p>
-        <ul>
-          <li>Dean's Lister for Terms 1–6, every term to date</li>
-          <li>DOST Merit Scholar, an undergraduate scholarship from the Department of Science and Technology for students in science and technology programs</li>
-        </ul>
-        <div class="logo-row">
-          <img src="img/logo-dlsu.svg" alt="De La Salle University" loading="lazy">
-          <img src="img/logo-dost.svg" alt="Department of Science and Technology" loading="lazy">
-        </div>
-      </div>
-    </div>
-    <div class="entry">
-      <article class="card uncommon power"><span class="cost">2</span><h3 class="banner">Elizabeth Seton School</h3><div class="art"><img class="paper" src="img/paper/school.svg" alt="" loading="lazy"></div><span class="type">Power</span><p class="desc">Senior High, <em>STEM</em> strand. Top 20%.</p></article>
-      <div class="panel">
-        <h3>Elizabeth Seton School</h3>
-        <p class="meta">Senior High School · STEM strand</p>
-        <ul>
-          <li>Ranked in the top 20% of the STEM batch</li>
-          <li>Excellence Award (With Honors)</li>
-          <li>Annual Excellence Award (With Honors)</li>
-          <li>Outstanding Research Award for senior high research work</li>
-          <li>Oral presenter at the PAREF Southridge Research Congress</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience: StS-style maps, split into positions and competitions. Newest at the top. -->
-  <section id="experience" class="sec">
-    <header class="sec-head"><p class="act">The Map</p><h2 tabindex="-1">Experience</h2></header>
-    <div class="view-toggle" role="group" aria-label="Experience view"><button type="button" data-view="compact" aria-pressed="true">List</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
-
-    <h3 class="sub-head map-head">Competitions and awards</h3>
-    <ol class="map">
-      <li class="stop elite">
-        <div class="node"><img src="img/logo-hackforgov.webp" alt="HackForGov 5 logo" loading="lazy"></div>
-        <div class="panel">
-          <p class="node-type">CTF</p>
-          <h3>HackForGov 5 · Excellent Performer</h3>
-          <p class="org">CERT-PH and the DICT</p>
-          <p class="meta">Dec 2026</p>
-          <p class="tags"><span>6th, national finals</span><span>4th, NCR leg</span></p>
-          <ul>
-            <li>Won the individual <strong>Excellent Performer</strong> award at the National Capital Region leg, where team Del4Shell placed <strong>4th</strong>.</li>
-            <li>Placed <strong>6th in the national finals</strong> with wildcard team R00TL3SS, with the 5th highest individual score.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop elite">
-        <div class="node"><img src="img/logo-huawei.webp" alt="Huawei logo" loading="lazy"></div>
-        <div class="panel">
-          <p class="node-type">Award</p>
-          <h3>Huawei Future Innovators Camp · Best Trainee</h3>
-          <p class="org">Huawei Philippines · Taguig City</p>
-          <p class="meta">Nov 2026</p>
-          <p class="tags"><span>Pitching</span><span>Retail and hospitality</span></p>
-          <ul>
-            <li>Won the <strong>Best Trainee Award</strong>, one of five (one per group), after being selected from 300+ applicants.</li>
-            <li>Pitched BuyBye, a connected checkout system for shoppers and store owners, in the Retail and Hospitality track.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop elite">
-        <div class="node"><img src="img/logo-chronos.webp" alt="Chronos Security logo" loading="lazy"></div>
-        <div class="panel">
-          <p class="node-type">CTF</p>
-          <h3>CSCTF 2026 · 44th, top 8%</h3>
-          <p class="org">Chronos Security</p>
-          <p class="meta">Nov 2026</p>
-          <p class="tags"><span>Web</span><span>Pwn</span><span>ICS/OT</span><span>Side-channel</span><span>Misc</span></p>
-          <ul>
-            <li>Placed <strong>44th of 609 teams</strong> in CSCTF 2026.</li>
-            <li>Solved web exploitation, pwn, ICS/OT, side-channel and miscellaneous challenges.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop elite">
-        <div class="node"><img src="img/logo-pinkctf.webp" alt="PINK+ CTF logo" loading="lazy"></div>
-        <div class="panel">
-          <p class="node-type">CTF</p>
-          <h3>PINK+ CTF · 66th, top 12%</h3>
-          <p class="org">Online CTF</p>
-          <p class="meta">Nov 2026</p>
-          <ul>
-            <li>Placed <strong>66th of 589 teams</strong> in PINK+ CTF.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop elite">
-        <div class="node"><img class="sticker" src="img/logo-packetcapture.webp" alt="Packet Capture CTF logo"></div>
-        <div class="panel">
-          <p class="node-type">CTF</p>
-          <h3>Packet Capture CTF · 15th, top 10%</h3>
-          <p class="org">CyberPH and MQ CyberSec Club</p>
-          <p class="meta">Oct 2026</p>
-          <p class="tags"><span>OSINT</span><span>Web</span><span>Forensics</span><span>Network</span><span>Stego</span></p>
-          <ul>
-            <li>Placed <strong>15th of 164 teams</strong> in Packet Capture: Beyond the Network, a network and security CTF.</li>
-            <li>Solved OSINT, web exploitation, digital and network forensics and steganography challenges, with 16 published writeups.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop elite">
-        <div class="node"><img class="paper" src="img/paper/triangular-flag.svg" alt=""></div>
-        <div class="panel">
-          <p class="node-type">CTF</p>
-          <h3>K17 CTF 2026 · top 23%</h3>
-          <p class="org">UNSW Security Society · Team SlayTheFlagII</p>
-          <p class="meta">Sep 2026</p>
-          <p class="tags"><span>Crypto</span><span>Forensics</span><span>Reversing</span><span>Web</span><span>OSINT</span></p>
-          <ul>
-            <li>Placed <strong>152nd of 682 teams</strong> in an international jeopardy-style CTF.</li>
-            <li>Solved cryptography, digital forensics, reverse engineering, web exploitation, OSINT and misc challenges.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop elite">
-        <div class="node"><img class="sticker" src="img/logo-iso-plain.webp" alt="Information Security Organization, DLSU logo"></div>
-        <div class="panel">
-          <p class="node-type">CTF</p>
-          <h3>ISO 2026 CTF · 2nd place</h3>
-          <p class="org">Information Security Organization, DLSU</p>
-          <p class="meta">Sep 2026</p>
-          <p class="tags"><span>Crypto</span><span>Linux</span><span>Forensics</span><span>Web</span><span>OSINT</span><span>Stego</span></p>
-          <ul>
-            <li>Placed <strong>2nd</strong> in ISO 2026 CTF: Uncharted Knowledge.</li>
-            <li>Solved cryptography, OS and Linux, digital forensics, web, metadata analysis, OSINT and steganography challenges.</li>
-          </ul>
-        </div>
-      </li>
-    </ol>
-    <p class="map-more"><a class="solve-read" href="#writeups">Read my CTF writeups <i class="ii ii-go" aria-hidden="true"></i></a></p>
-
-    <h3 class="sub-head map-head">Leadership</h3>
-    <p class="map-note">Student roles alongside my degree. The tags mark what carries into GRC work.</p>
-    <!-- Timeline bars: --s / --e are months from Sep 2024 (0). The axis length is --months in style.css;
-         an ongoing role uses --e:var(--months) so its bar always reaches today. -->
-    <ol class="map">
-      <li class="stop event">
-        <div class="node"><img class="sticker" src="img/logo-iso-plain.webp" alt="Information Security Organization, DLSU logo"></div>
-        <div class="panel">
-          <p class="node-type">Leadership · Current</p>
-          <h3>Research and Training Officer</h3>
-          <p class="org">Information Security Organization, DLSU</p>
-          <p class="meta">Sep 2026 – present</p>
-          <p class="tags"><span>Security awareness</span><span>Training design</span><span>CTF challenge authoring</span></p>
-          <span class="span" aria-hidden="true"><i style="--s:24;--e:var(--months)"></i></span>
-          <ul>
-            <li>Keep members current on the threat landscape by tracking cybersecurity news and briefing the organization on what matters and why.</li>
-            <li>Design and build <strong>CTF challenges</strong> that turn security concepts into hands-on problems, so members learn by exploiting and defending, not just reading.</li>
-            <li>Plan and lead technical training sessions that build members' practical security skills.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop event">
-        <div class="node"><img class="ink" src="img/logo-lscs.webp" alt="La Salle Computer Society logo"></div>
-        <div class="panel">
-          <p class="node-type">Leadership · Promoted</p>
-          <h3>Associate Vice President for Academics</h3>
-          <p class="org">La Salle Computer Society · promoted from Junior Officer</p>
-          <p class="meta">Oct 2024 – Sep 2026</p>
-          <p class="tags"><span>Stakeholder communication</span><span>Documentation</span><span>Scheduling</span></p>
-          <span class="span" aria-hidden="true"><i style="--s:1;--e:12"></i><i style="--s:12;--e:24"></i></span>
-          <ul>
-            <li>Directed pre-event operations for <strong>10+ academic events</strong>: technical talks, exam reviews, publications and coding competitions.</li>
-            <li>Coordinated scheduling, documentation and communication with faculty and partner departments so each event ran on time.</li>
-            <li>Before that, as Junior Officer for Research and Development (Oct 2024 – Sep 2025), helped plan and run the committee's events.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop event">
-        <div class="node"><img class="rounded" src="img/logo-sprint-square.webp" alt="DLSU SPRINT logo"></div>
-        <div class="panel">
-          <p class="node-type">Leadership</p>
-          <h3>Associate Vice President for HR Development</h3>
-          <p class="org">DLSU SPRINT · invite-only leadership organization</p>
-          <p class="meta">Sep 2025 – Sep 2026</p>
-          <p class="tags"><span>Team leadership</span><span>Program planning</span></p>
-          <span class="span" aria-hidden="true"><i style="--s:12;--e:24"></i></span>
-          <ul>
-            <li>Led member engagement: ran team-building activities and development workshops for <strong>30+ members</strong>.</li>
-            <li>Organized <strong>3+</strong> engagement and development initiatives over the term.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop event">
-        <div class="node"><img src="img/logo-csg.webp" alt=""></div>
-        <div class="panel">
-          <p class="node-type">Student government</p>
-          <h3>Executive for Internal Relations</h3>
-          <p class="org">Computer Studies Government, DLSU</p>
-          <p class="meta">Sep 2024 – Oct 2025</p>
-          <p class="tags"><span>Liaison with the Dean's Office</span><span>Internal communications</span></p>
-          <span class="span" aria-hidden="true"><i style="--s:0;--e:13"></i></span>
-          <ul>
-            <li>Point of contact between the student government, <strong>10+ student organizations</strong> and the Dean's Office, keeping announcements and requests moving.</li>
-            <li>Handled internal communications and email for the College of Computer Studies' student government.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop event">
-        <div class="node"><img src="img/logo-acm.svg" alt="ACM logo"></div>
-        <div class="panel">
-          <p class="node-type">Organization</p>
-          <h3>Associate for Activities</h3>
-          <p class="org">DLSU ACM Student Chapter</p>
-          <p class="meta">Oct 2024 – Oct 2025</p>
-          <p class="tags"><span>Facilitation</span></p>
-          <span class="span" aria-hidden="true"><i style="--s:1;--e:13"></i></span>
-          <ul><li>Ran the chapter's general assemblies and lab orientations for members.</li></ul>
-        </div>
-      </li>
-      <li class="axis" aria-hidden="true"><span>Sep 2024</span><span>2025</span><span>2026</span></li>
-    </ol>
-  </section>
-
-  <!-- Projects: a plain list. Media on the left, write-up on the right. -->
-  <section id="projects" class="sec sec-wide">
-    <header class="sec-head"><p class="act">Elite Fights</p><h2 tabindex="-1">Projects</h2></header>
+  <!-- Projects: three elites shown in full, then a shelf of tiles that open on Details. -->
+  <section id="projects" class="sec sec-wide place">
+    <header class="sec-head"><img class="place-ico" src="img/paper/map-elite.svg" width="120" height="120" alt=""><p class="act">Elite Fights</p><h2 tabindex="-1">Projects</h2></header>
     <div class="shelf-filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="grc" aria-pressed="false">GRC</button><button type="button" data-f="security" aria-pressed="false">Security</button><button type="button" data-f="ai" aria-pressed="false">AI</button><button type="button" data-f="dev" aria-pressed="false">Dev</button><button type="button" data-f="networking" aria-pressed="false">Networking</button><button type="button" data-f="automation" aria-pressed="false">Automation</button></div>
     <div class="proj-list shelf">
 
-      <article class="prow" data-tags="grc security">
+      <article class="prow elite" data-tags="grc security">
         <div class="prow-media">
           <figure class="heat" aria-label="Illustration of a 5 by 5 likelihood and impact risk matrix">
             <div class="heat-grid">
@@ -461,6 +239,7 @@
           </figure>
         </div>
         <div class="prow-body">
+          <p class="elite-tag">Elite</p>
           <p class="prow-kicker">GRC · Python · In progress</p>
           <h3>AuditBridge</h3>
           <p class="prow-sum">A compliance mapping and risk register engine.</p>
@@ -472,9 +251,10 @@
         </div>
       </article>
 
-      <article class="prow" data-tags="security dev">
+      <article class="prow elite" data-tags="security dev">
         <div class="prow-media"><img src="img/proj-scanner-results.webp" alt="Galicious Secret Scanner report showing 9 critical, 6 high, 4 medium and 2 low findings" loading="lazy"></div>
         <div class="prow-body">
+          <p class="elite-tag">Elite</p>
           <p class="prow-kicker">Team project · Python · Flask · SARIF</p>
           <h3>Galicious Secret Scanner</h3>
           <p class="prow-sum">Finds leaked credentials in folders and GitHub repos, including ones deleted from the latest commit but still in Git history.</p>
@@ -490,7 +270,7 @@
         </div>
       </article>
 
-      <article class="prow" data-tags="security">
+      <article class="prow elite" data-tags="security">
         <div class="prow-media">
           <ol class="chain" aria-label="Attack chain">
             <li>Exposed <b>.git</b> repo</li>
@@ -502,6 +282,7 @@
           </ol>
         </div>
         <div class="prow-body">
+          <p class="elite-tag">Elite</p>
           <p class="prow-kicker">Team VAPT · Jul – Aug 2026 · Nmap · Nessus · Burp Suite · sqlmap</p>
           <h3>DarkHole V2 penetration test</h3>
           <p class="prow-sum">A black-box internal test of a Linux host and its PHP web app, under a defined scope and rules of engagement.</p>
@@ -628,9 +409,233 @@
     </div>
   </section>
 
+  <!-- Experience: StS-style maps, split into positions and competitions. Newest at the top. -->
+  <section id="experience" class="sec place">
+    <header class="sec-head"><img class="place-ico" src="img/paper/map-event.svg" width="120" height="120" alt=""><p class="act">The Map</p><h2 tabindex="-1">Experience</h2></header>
+    <div class="view-toggle" role="group" aria-label="Experience view"><button type="button" data-view="compact" aria-pressed="true">List</button><button type="button" data-view="map" aria-pressed="false">Map</button></div>
+    <p class="map-note map-hint">Newest at the top. Press a stop to read what happened there.</p>
+
+    <h3 class="sub-head map-head">Competitions and awards</h3>
+    <ol class="map compact">
+      <li class="stop elite" data-cap="6th, national finals">
+        <div class="node"><img src="img/logo-hackforgov.webp" alt="HackForGov 5 logo" loading="lazy"></div>
+        <div class="panel">
+          <p class="node-type">CTF</p>
+          <h3>HackForGov 5 · Excellent Performer</h3>
+          <p class="org">CERT-PH and the DICT</p>
+          <p class="meta">Dec 2026</p>
+          <p class="tags"><span>6th, national finals</span><span>4th, NCR leg</span></p>
+          <ul>
+            <li>Won the individual <strong>Excellent Performer</strong> award at the National Capital Region leg, where team Del4Shell placed <strong>4th</strong>.</li>
+            <li>Placed <strong>6th in the national finals</strong> with wildcard team R00TL3SS, with the 5th highest individual score.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop elite">
+        <div class="node"><img src="img/logo-huawei.webp" alt="Huawei logo" loading="lazy"></div>
+        <div class="panel">
+          <p class="node-type">Award</p>
+          <h3>Huawei Future Innovators Camp · Best Trainee</h3>
+          <p class="org">Huawei Philippines · Taguig City</p>
+          <p class="meta">Nov 2026</p>
+          <p class="tags"><span>Pitching</span><span>Retail and hospitality</span></p>
+          <ul>
+            <li>Won the <strong>Best Trainee Award</strong>, one of five (one per group), after being selected from 300+ applicants.</li>
+            <li>Pitched BuyBye, a connected checkout system for shoppers and store owners, in the Retail and Hospitality track.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop elite">
+        <div class="node"><img src="img/logo-chronos.webp" alt="Chronos Security logo" loading="lazy"></div>
+        <div class="panel">
+          <p class="node-type">CTF</p>
+          <h3>CSCTF 2026 · 44th, top 8%</h3>
+          <p class="org">Chronos Security</p>
+          <p class="meta">Nov 2026</p>
+          <p class="tags"><span>Web</span><span>Pwn</span><span>ICS/OT</span><span>Side-channel</span><span>Misc</span></p>
+          <ul>
+            <li>Placed <strong>44th of 609 teams</strong> in CSCTF 2026.</li>
+            <li>Solved web exploitation, pwn, ICS/OT, side-channel and miscellaneous challenges.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop elite">
+        <div class="node"><img src="img/logo-pinkctf.webp" alt="PINK+ CTF logo" loading="lazy"></div>
+        <div class="panel">
+          <p class="node-type">CTF</p>
+          <h3>PINK+ CTF · 66th, top 12%</h3>
+          <p class="org">Online CTF</p>
+          <p class="meta">Nov 2026</p>
+          <ul>
+            <li>Placed <strong>66th of 589 teams</strong> in PINK+ CTF.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop elite">
+        <div class="node"><img class="sticker" src="img/logo-packetcapture.webp" alt="Packet Capture CTF logo"></div>
+        <div class="panel">
+          <p class="node-type">CTF</p>
+          <h3>Packet Capture CTF · 15th, top 10%</h3>
+          <p class="org">CyberPH and MQ CyberSec Club</p>
+          <p class="meta">Oct 2026</p>
+          <p class="tags"><span>OSINT</span><span>Web</span><span>Forensics</span><span>Network</span><span>Stego</span></p>
+          <ul>
+            <li>Placed <strong>15th of 164 teams</strong> in Packet Capture: Beyond the Network, a network and security CTF.</li>
+            <li>Solved OSINT, web exploitation, digital and network forensics and steganography challenges, with 16 published writeups.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop elite">
+        <div class="node"><img class="paper" src="img/paper/triangular-flag.svg" alt=""></div>
+        <div class="panel">
+          <p class="node-type">CTF</p>
+          <h3>K17 CTF 2026 · top 23%</h3>
+          <p class="org">UNSW Security Society · Team SlayTheFlagII</p>
+          <p class="meta">Sep 2026</p>
+          <p class="tags"><span>Crypto</span><span>Forensics</span><span>Reversing</span><span>Web</span><span>OSINT</span></p>
+          <ul>
+            <li>Placed <strong>152nd of 682 teams</strong> in an international jeopardy-style CTF.</li>
+            <li>Solved cryptography, digital forensics, reverse engineering, web exploitation, OSINT and misc challenges.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop elite">
+        <div class="node"><img class="sticker" src="img/logo-iso-plain.webp" alt="Information Security Organization, DLSU logo"></div>
+        <div class="panel">
+          <p class="node-type">CTF</p>
+          <h3>ISO 2026 CTF · 2nd place</h3>
+          <p class="org">Information Security Organization, DLSU</p>
+          <p class="meta">Sep 2026</p>
+          <p class="tags"><span>Crypto</span><span>Linux</span><span>Forensics</span><span>Web</span><span>OSINT</span><span>Stego</span></p>
+          <ul>
+            <li>Placed <strong>2nd</strong> in ISO 2026 CTF: Uncharted Knowledge.</li>
+            <li>Solved cryptography, OS and Linux, digital forensics, web, metadata analysis, OSINT and steganography challenges.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    <p class="map-more"><a class="solve-read" href="#writeups">Read my CTF writeups <i class="ii ii-go" aria-hidden="true"></i></a></p>
+
+    <h3 class="sub-head map-head">Leadership</h3>
+    <p class="map-note">Student roles alongside my degree. The tags mark what carries into GRC work.</p>
+    <!-- Timeline bars: --s / --e are months from Sep 2024 (0). The axis length is --months in style.css;
+         an ongoing role uses --e:var(--months) so its bar always reaches today. -->
+    <ol class="map compact">
+      <li class="stop event">
+        <div class="node"><img class="sticker" src="img/logo-iso-plain.webp" alt="Information Security Organization, DLSU logo"></div>
+        <div class="panel">
+          <p class="node-type">Leadership · Current</p>
+          <h3>Research and Training Officer</h3>
+          <p class="org">Information Security Organization, DLSU</p>
+          <p class="meta">Sep 2026 – present</p>
+          <p class="tags"><span>Security awareness</span><span>Training design</span><span>CTF challenge authoring</span></p>
+          <span class="span" aria-hidden="true"><i style="--s:24;--e:var(--months)"></i></span>
+          <ul>
+            <li>Keep members current on the threat landscape by tracking cybersecurity news and briefing the organization on what matters and why.</li>
+            <li>Design and build <strong>CTF challenges</strong> that turn security concepts into hands-on problems, so members learn by exploiting and defending, not just reading.</li>
+            <li>Plan and lead technical training sessions that build members' practical security skills.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop event">
+        <div class="node"><img class="ink" src="img/logo-lscs.webp" alt="La Salle Computer Society logo"></div>
+        <div class="panel">
+          <p class="node-type">Leadership · Promoted</p>
+          <h3>Associate Vice President for Academics</h3>
+          <p class="org">La Salle Computer Society · promoted from Junior Officer</p>
+          <p class="meta">Oct 2024 – Sep 2026</p>
+          <p class="tags"><span>Stakeholder communication</span><span>Documentation</span><span>Scheduling</span></p>
+          <span class="span" aria-hidden="true"><i style="--s:1;--e:12"></i><i style="--s:12;--e:24"></i></span>
+          <ul>
+            <li>Directed pre-event operations for <strong>10+ academic events</strong>: technical talks, exam reviews, publications and coding competitions.</li>
+            <li>Coordinated scheduling, documentation and communication with faculty and partner departments so each event ran on time.</li>
+            <li>Before that, as Junior Officer for Research and Development (Oct 2024 – Sep 2025), helped plan and run the committee's events.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop event">
+        <div class="node"><img src="img/logo-sprint.webp" alt="DLSU SPRINT logo"></div>
+        <div class="panel">
+          <p class="node-type">Leadership</p>
+          <h3>Associate Vice President for HR Development</h3>
+          <p class="org">DLSU SPRINT · invite-only leadership organization</p>
+          <p class="meta">Sep 2025 – Sep 2026</p>
+          <p class="tags"><span>Team leadership</span><span>Program planning</span></p>
+          <span class="span" aria-hidden="true"><i style="--s:12;--e:24"></i></span>
+          <ul>
+            <li>Led member engagement: ran team-building activities and development workshops for <strong>30+ members</strong>.</li>
+            <li>Organized <strong>3+</strong> engagement and development initiatives over the term.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop event">
+        <div class="node"><img src="img/logo-csg.webp" alt=""></div>
+        <div class="panel">
+          <p class="node-type">Student government</p>
+          <h3>Executive for Internal Relations</h3>
+          <p class="org">Computer Studies Government, DLSU</p>
+          <p class="meta">Sep 2024 – Oct 2025</p>
+          <p class="tags"><span>Liaison with the Dean's Office</span><span>Internal communications</span></p>
+          <span class="span" aria-hidden="true"><i style="--s:0;--e:13"></i></span>
+          <ul>
+            <li>Point of contact between the student government, <strong>10+ student organizations</strong> and the Dean's Office, keeping announcements and requests moving.</li>
+            <li>Handled internal communications and email for the College of Computer Studies' student government.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop event">
+        <div class="node"><img src="img/logo-acm.svg" alt="ACM logo"></div>
+        <div class="panel">
+          <p class="node-type">Organization</p>
+          <h3>Associate for Activities</h3>
+          <p class="org">DLSU ACM Student Chapter</p>
+          <p class="meta">Oct 2024 – Oct 2025</p>
+          <p class="tags"><span>Facilitation</span></p>
+          <span class="span" aria-hidden="true"><i style="--s:1;--e:13"></i></span>
+          <ul><li>Ran the chapter's general assemblies and lab orientations for members.</li></ul>
+        </div>
+      </li>
+      <li class="axis" aria-hidden="true"><span><i>Sep </i>2024</span><span>2025</span><span>2026</span></li>
+    </ol>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="sec place">
+    <header class="sec-head"><img class="place-ico" src="img/paper/map-education.svg" width="120" height="120" alt=""><p class="act">Origins</p><h2 tabindex="-1">Education</h2></header>
+    <div class="entry">
+      <article class="card rare skill"><span class="cost">4</span><h3 class="banner">De La Salle University</h3><div class="art"><img src="img/logo-dlsu.svg" alt="De La Salle University seal" loading="lazy"></div><span class="type">Skill</span><p class="desc">BS CS, major in <em>Network &amp; Information Security</em>.</p></article>
+      <div class="panel">
+        <h3>De La Salle University</h3>
+        <p class="meta">BS Computer Science, major in Network &amp; Information Security · Manila · 2024 – 2028</p>
+        <ul>
+          <li>Dean's Lister for Terms 1–6, every term to date</li>
+          <li>DOST Merit Scholar, an undergraduate scholarship from the Department of Science and Technology for students in science and technology programs</li>
+        </ul>
+        <div class="logo-row">
+          <img src="img/logo-dlsu.svg" alt="De La Salle University" loading="lazy">
+          <img src="img/logo-dost.svg" alt="Department of Science and Technology" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <div class="entry">
+      <article class="card uncommon power"><span class="cost">2</span><h3 class="banner">Elizabeth Seton School</h3><div class="art"><img class="paper" src="img/paper/school.svg" alt="" loading="lazy"></div><span class="type">Power</span><p class="desc">Senior High, <em>STEM</em> strand. Top 20%.</p></article>
+      <div class="panel">
+        <h3>Elizabeth Seton School</h3>
+        <p class="meta">Senior High School · STEM strand</p>
+        <ul>
+          <li>Ranked in the top 20% of the STEM batch</li>
+          <li>Excellence Award (With Honors)</li>
+          <li>Annual Excellence Award (With Honors)</li>
+          <li>Outstanding Research Award for senior high research work</li>
+          <li>Oral presenter at the PAREF Southridge Research Congress</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- Certifications -->
-  <section id="certifications" class="sec">
-    <header class="sec-head"><p class="act">Card Rewards</p><h2 tabindex="-1">Certifications</h2></header>
+  <section id="certifications" class="sec place">
+    <header class="sec-head"><img class="place-ico" src="img/paper/map-treasure.svg" width="120" height="120" alt=""><p class="act">Card Rewards</p><h2 tabindex="-1">Certifications</h2></header>
     <div class="rewards">
       <a class="card rare skill" href="https://www.credly.com/users/theodore-garcia.4cbc8477/badges/credly" target="_blank" rel="noopener"><span class="cost">1</span><span class="banner">ISC2 CC</span><span class="art"><img src="img/badge-isc2-cc.webp" alt="ISC2 Certified in Cybersecurity badge" loading="lazy"></span><span class="type">Skill</span><span class="desc">ISC2 <em>Certified in Cybersecurity</em>.</span><span class="verify">Verify on Credly</span></a>
       <a class="card rare skill" href="https://www.credly.com/badges/e03933a1-c0ac-4186-a29b-f93934ee32c1" target="_blank" rel="noopener"><span class="cost">1</span><span class="banner">AWS Cloud Practitioner</span><span class="art"><img src="img/badge-aws-ccp.webp" alt="AWS Certified Cloud Practitioner badge" loading="lazy"></span><span class="type">Skill</span><span class="desc">AWS <em>Certified</em> Cloud Practitioner.</span><span class="verify">Verify on Credly</span></a>
@@ -655,8 +660,8 @@
   </section>
 
   <!-- Stack -->
-  <section id="stack" class="sec sec-wide">
-    <header class="sec-head"><p class="act">Relics</p><h2 tabindex="-1">Stack</h2></header>
+  <section id="stack" class="sec sec-wide place">
+    <header class="sec-head"><img class="place-ico" src="img/paper/map-shop.svg" width="120" height="120" alt=""><p class="act">The Shop</p><h2 tabindex="-1">Stack</h2></header>
     <div class="relics">
       <div class="relic-group">
         <h3>GRC &amp; Privacy</h3>
@@ -731,8 +736,8 @@
   </section>
 
   <!-- Field notes -->
-  <section id="notes" class="sec sec-wide">
-    <header class="sec-head"><p class="act">Codex</p><h2 tabindex="-1">Writeups &amp; Notes</h2></header>
+  <section id="notes" class="sec sec-wide place">
+    <header class="sec-head"><img class="place-ico" src="img/paper/map-rest.svg" width="120" height="120" alt=""><p class="act">Rest Site</p><h2 tabindex="-1">Writeups &amp; Notes</h2></header>
     <div class="codex">
     <div id="writeups" class="codex-col">
       <h3 class="sub-head">CTF solves</h3>
@@ -888,8 +893,8 @@
     </div>
   </section>
   <!-- Contact -->
-  <section id="contact" class="sec">
-    <header class="sec-head"><p class="act">The Boss</p><h2 tabindex="-1">Contact</h2></header>
+  <section id="contact" class="sec place">
+    <header class="sec-head"><img class="place-ico" src="img/paper/map-boss.svg" width="120" height="120" alt=""><p class="act">The Boss</p><h2 tabindex="-1">Contact</h2></header>
     <div class="panel contact">
       <p>Available now for <strong>GRC</strong>, information security and <strong>cloud security</strong> internships, part-time or remote. Based in Las Piñas City, Philippines.</p>
       <p class="contact-email"><a href="mailto:garciatheodoreiii715@gmail.com">garciatheodoreiii715@gmail.com</a></p>

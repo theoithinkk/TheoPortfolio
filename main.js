@@ -506,13 +506,19 @@ proceed.onclick = () => {
 // Scroll work reads layout first and writes only what changed: rewriting the same text every frame
 // forced a fresh layout on each one.
 const proceedLabel = $('span', proceed);
-let ticking = false;
+let ticking = false, lastY = scrollY;
 addEventListener('scroll', () => {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
-    const label = nextSection() ? 'Proceed' : 'Return';
+    const next = nextSection(), label = next ? 'Proceed' : 'Return', y = scrollY;
+    // Phones: out of the way while reading down; back at a section's end, at the page's end, or on scrolling up.
+    const aside = y > lastY && !!next && next.getBoundingClientRect().top > innerHeight;
+    const settled = Math.abs(y - lastY) < 4;
+    if (!settled) lastY = y;
     if (proceedLabel.textContent !== label) proceedLabel.textContent = label;
+    proceed.classList.toggle('back', !next);
+    if (!settled) proceed.classList.toggle('aside', aside);
     updateFloor();
     if (scrollY > 40) combatArmed = true;
     else if (scrollY < 2 && combatArmed) setCombat(false);   // back at the top: combat ends
@@ -598,7 +604,46 @@ stops.forEach((stop, i) => {
   node.setAttribute('aria-controls', panel.id);
   node.setAttribute('aria-expanded', 'false');
   node.setAttribute('aria-label', `${$('h3', panel).textContent}: show details`);
+  // Map view caption: competitions lead with the placing (after the dot in the title), roles with the title.
+  const [name, placing] = $('h3', panel).textContent.split(' · ');
+  const cap = document.createElement('span'), line = (tag, text) => cap.appendChild(document.createElement(tag)).textContent = text;
+  cap.className = 'cap';
+  line('b', stop.dataset.cap || placing || name);
+  line('span', placing ? name : $('.org', panel).textContent.split(' · ')[0]);
+  line('small', $('.meta', panel).textContent);
+  node.append(cap);
 });
+/* Map view: ink paths from each stop to its neighbours in the row below. Rows are whatever flex-wrap made,
+   so the same code draws the wide and the phone map. */
+const NS = 'http://www.w3.org/2000/svg';
+function drawPaths() {
+  if (isCompact()) return;
+  expMaps.forEach(map => {
+    const box = map.getBoundingClientRect(), rows = [];
+    $$(':scope > .stop', map).forEach(s => {
+      const r = $('.node', s).getBoundingClientRect(), last = rows[rows.length - 1];
+      const pt = { x: r.left + r.width / 2 - box.left, top: r.top - box.top, bottom: r.bottom - box.top, row: s.offsetTop };
+      last && Math.abs(last[0].row - pt.row) < 4 ? last.push(pt) : rows.push([pt]);
+    });
+    let li = $('.paths', map);
+    if (!li) {
+      li = map.appendChild(document.createElement('li'));
+      li.className = 'paths';
+      li.setAttribute('aria-hidden', 'true');
+      li.append(document.createElementNS(NS, 'svg'));
+    }
+    const svg = li.firstChild;
+    svg.replaceChildren();
+    rows.slice(1).forEach((row, i) => rows[i].forEach(a => row.forEach(b => {
+      if (Math.abs(a.x - b.x) > box.width * 0.3) return;
+      const y1 = a.bottom + 10, y2 = b.top - 10, my = (y1 + y2) / 2;
+      const p = svg.appendChild(document.createElementNS(NS, 'path'));
+      p.setAttribute('d', `M${a.x} ${y1} C${a.x} ${my} ${b.x} ${my} ${b.x} ${y2}`);
+    })));
+  });
+}
+const pathSize = new ResizeObserver(drawPaths);
+expMaps.forEach(m => pathSize.observe(m));
 function closeStops() {
   stops.forEach(s => { s.classList.remove('open'); $('.node', s).setAttribute('aria-expanded', 'false'); });
 }
@@ -606,9 +651,15 @@ function toggleStop(stop) {
   const opening = !stop.classList.contains('open');
   closeStops();
   if (!opening) return sfx.tick(panOf(stop));
+  if (!isCompact()) {   // the details open just under the pressed stop, kept inside the map
+    const box = stop.parentElement.getBoundingClientRect(), r = $('.node', stop).getBoundingClientRect();
+    stop.style.setProperty('--top', `${r.bottom - box.top + 10}px`);
+    stop.style.setProperty('--cx', `${r.left + r.width / 2 - box.left}px`);
+  }
   stop.classList.add('open');
   $('.node', stop).setAttribute('aria-expanded', 'true');
   sfx.popup(panOf($('.panel', stop)));
+  if (!isCompact()) $('.panel', stop).scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
 }
 document.addEventListener('click', e => {
   const stop = e.target.closest('.map .stop');
@@ -688,8 +739,9 @@ solveLegend.forEach(b => b.addEventListener('click', () => {
    Where the browser supports view transitions, tiles glide to their new spots instead of jumping. */
 const tiles = $$('.shelf .prow'), chips = $$('.shelf-filters:not(.wu-filters) button');
 const glide = fn => (document.startViewTransition && !calm()) ? document.startViewTransition(fn) : fn();
-tiles.forEach((t, i) => {
-  t.style.viewTransitionName = `proj-${i}`;
+const folds = tiles.filter(t => !t.classList.contains('elite'));   // elites always show everything
+tiles.forEach((t, i) => { t.style.viewTransitionName = `proj-${i}`; });
+folds.forEach(t => {
   const more = document.createElement('button');
   more.type = 'button';
   more.className = 'prow-more';
@@ -709,7 +761,7 @@ chips.forEach(c => {
 });
 function openTile(tile) {
   const opening = !tile.classList.contains('open');
-  glide(() => tiles.forEach(t => {
+  glide(() => folds.forEach(t => {
     const o = t === tile && opening;
     t.classList.toggle('open', o);
     const b = $('.prow-more', t);
@@ -718,14 +770,14 @@ function openTile(tile) {
   }));
   opening ? sfx.popup(panOf(tile)) : sfx.tick(panOf(tile));
 }
-tiles.forEach(t => t.addEventListener('click', e => {
+folds.forEach(t => t.addEventListener('click', e => {
   if (e.target.closest('a')) return;
   if (t.classList.contains('open') && !e.target.closest('.prow-more')) return;   // reading an open tile shouldn't close it
   openTile(t);
 }));
 
 /* ---------- Header: floor counter, settings menu, map ---------- */
-const FLOORS = { top: 'Start', education: 'Education', experience: 'Experience', projects: 'Projects', stack: 'Stack', certifications: 'Certifications', notes: 'Writeups & Notes', contact: 'Contact' };
+const FLOORS = { top: 'Start', projects: 'Projects', experience: 'Experience', education: 'Education', certifications: 'Certifications', stack: 'Stack', notes: 'Writeups & Notes', contact: 'Contact' };
 const floorNum = $('#floor-num'), floorName = $('#floor-name'), mapDlg = $('#mapdlg');
 function currentSection() {
   let cur = sections[0];
@@ -742,6 +794,7 @@ function updateFloor() {
   floorName.textContent = FLOORS[s.id] || '';
   floorNum.parentElement.classList.toggle('boss', boss);
   $$('.mnode', mapDlg).forEach(n => n.classList.toggle('here', n.hash === '#' + s.id));
+  $$('.tb-nav a').forEach(a => a.hash === '#' + s.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 }
 updateFloor();
 

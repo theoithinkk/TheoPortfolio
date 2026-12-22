@@ -51,7 +51,7 @@ body::before { opacity: 1; background-image: var(--grain); background-size: 192p
 /* Media windows sit under the sheet, like a cut-out window. */
 .prow-media { border: 0; border-radius: 2px; box-shadow: inset 2px 3px 0 #0007, inset 0 0 0 1px #0006; }
 /* List rows in Experience are lines on one sheet, not sheets. */
-.map.compact .stop .panel, .map.compact .stop:nth-child(even) .panel { background: none; box-shadow: none; }
+.map.compact .stop .panel { background: none; box-shadow: none; }
 
 /* ---------- StS cards as cardstock ---------- */
 .card {
@@ -111,7 +111,7 @@ body::before { opacity: 1; background-image: var(--grain); background-size: 192p
   .tiles .ico, .tiles .ico.tb { width: 34px; height: 34px; margin: 15px 0; }
 }
 .simple .tiles li::before { rotate: 0deg; }
-.stop .node img, .stop .node img.ink, .stop .node img.rounded { filter: var(--cut) drop-shadow(2px 4px 2px #0a080590); }
+.stop .node img, .stop:hover .node img, .stop .node img.ink { filter: var(--cut) drop-shadow(2px 4px 2px #0a080590); }
 .stop .node img.paper, .card .art img.paper { filter: var(--cut) drop-shadow(1.5px 3px 1.5px #0b0805a6); }
 .map.compact .stop .node { background: none; }
 .card .art img { filter: var(--cut) drop-shadow(1.5px 3px 1px #0009); }
