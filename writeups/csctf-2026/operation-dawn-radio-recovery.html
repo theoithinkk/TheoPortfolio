@@ -8,9 +8,9 @@
 <title>Operation Dawn - Radio Recovery (Reverse Engineering writeup) | Theodore Garcia</title>
 <meta name="description" content="Each layer named its successor, so the msgcat adler32 dictid unlocked rootfs and the newer env copy&#x27;s MAC XORed with the token gave the flag. The DWFW CRCs showed the four blobs were intact, the init script spelled out the XOR, and the env&#x27;s flag byte plus recovery state told me which of the two MACs was live.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../style.css?v=20261121a">
-<link rel="stylesheet" href="../../paper.css?v=20261121a">
-<script src="../../prefs.js?v=20261121a" data-static></script>
+<link rel="stylesheet" href="../../style.css?v=20261222a">
+<link rel="stylesheet" href="../../paper.css?v=20261222a">
+<script src="../../prefs.js?v=20261222a" data-static></script>
 </head>
 <body class="wu-body">
 <header class="wu-hero">
@@ -59,6 +59,6 @@
     <nav class="wu-route" aria-label="The route"><p>The route</p><ol><li><a href="#step-1"><b>1</b><span>firmware.bin, the DWFW container</span></a></li><li><a href="#step-2"><b>2</b><span>Msgcat is the zlib preset dictionary</span></a></li><li><a href="#step-3"><b>3</b><span>Cpio holds the token and the key rule</span></a></li><li><a href="#step-4"><b>4</b><span>Choose the active U-Boot env copy</span></a></li><li><a href="#step-5"><b>5</b><span>XOR the token with the active MAC</span></a></li></ol></nav>
   </aside>
 </div>
-<script src="../wu.js?v=20261121a" defer></script>
+<script src="../wu.js?v=20261222a" defer></script>
 </body>
 </html>

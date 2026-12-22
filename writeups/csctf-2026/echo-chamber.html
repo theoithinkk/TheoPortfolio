@@ -8,9 +8,9 @@
 <title>Echo Chamber (Pwn writeup) | Theodore Garcia</title>
 <meta name="description" content="A %s echo is a leak oracle whenever you can control where its NUL terminator falls - overwriting one known zero byte turns &quot;harmless echo&quot; into an arbitrary adjacent-memory read, and repeating it peels the canary, the stack cookie&#x27;s neighbours, the PIE return and (via an rbp pivot back into the same printf) a libc pointer. When the only gadget is leave;ret, you still win by pivoting rbp/rsp into a buffer whose address you just leaked and ROPing from there in a second stage. A single 0x20-byte overflow is enough.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../style.css?v=20261121a">
-<link rel="stylesheet" href="../../paper.css?v=20261121a">
-<script src="../../prefs.js?v=20261121a" data-static></script>
+<link rel="stylesheet" href="../../style.css?v=20261222a">
+<link rel="stylesheet" href="../../paper.css?v=20261222a">
+<script src="../../prefs.js?v=20261222a" data-static></script>
 </head>
 <body class="wu-body">
 <header class="wu-hero">
@@ -60,6 +60,6 @@
     <nav class="wu-route" aria-label="The route"><p>The route</p><ol><li><a href="#step-1"><b>1</b><span>Echo overflow and the stack frame</span></a></li><li><a href="#step-2"><b>2</b><span>Leak the canary</span></a></li><li><a href="#step-3"><b>3</b><span>Leak the stack and the PIE base</span></a></li><li><a href="#step-4"><b>4</b><span>Leak libc</span></a></li><li><a href="#step-5"><b>5</b><span>Pop a shell</span></a></li></ol></nav>
   </aside>
 </div>
-<script src="../wu.js?v=20261121a" defer></script>
+<script src="../wu.js?v=20261222a" defer></script>
 </body>
 </html>

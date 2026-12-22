@@ -8,9 +8,9 @@
 <title>Watchword (Crypto writeup) | Theodore Garcia</title>
 <meta name="description" content="AES-GCM nonce reuse breaks the authenticator, not just confidentiality: tags under one nonce share H and S, so a polynomial GCD over GF(2^128) recovers both without the AES key. Once S is known, anything keyed off that same per-nonce value falls too, here a second payload encrypted under E_K(J0).">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../style.css?v=20261121a">
-<link rel="stylesheet" href="../../paper.css?v=20261121a">
-<script src="../../prefs.js?v=20261121a" data-static></script>
+<link rel="stylesheet" href="../../style.css?v=20261222a">
+<link rel="stylesheet" href="../../paper.css?v=20261222a">
+<script src="../../prefs.js?v=20261222a" data-static></script>
 </head>
 <body class="wu-body">
 <header class="wu-hero">
@@ -58,6 +58,6 @@
     <nav class="wu-route" aria-label="The route"><p>The route</p><ol><li><a href="#step-1"><b>1</b><span>Handout, watchword.zip</span></a></li><li><a href="#step-2"><b>2</b><span>XORing two tags cancels the mask</span></a></li><li><a href="#step-3"><b>3</b><span>GCD hung on a wrong field identity</span></a></li><li><a href="#step-4"><b>4</b><span>GCD gives H and the tags give S</span></a></li><li><a href="#step-5"><b>5</b><span>Decrypting the sealed master order</span></a></li></ol></nav>
   </aside>
 </div>
-<script src="../wu.js?v=20261121a" defer></script>
+<script src="../wu.js?v=20261222a" defer></script>
 </body>
 </html>

@@ -8,9 +8,9 @@
 <title>Interlock Witness (Forensics writeup) | Theodore Garcia</title>
 <meta name="description" content="The policy judges each Modbus write on the state just before its response, so I replayed the capture in wire order and applied each accepted write only after its response. Checking every response against its request (transaction, protocol, unit and function match, FC16 address and quantity echo, FC03 byte count) is what separates a write the controller accepted from one the client merely sent. Reproducing the policy&#x27;s own counts (8 ineligible writes, 5 of them prerequisite-state) showed the classification was right before the hash was taken.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../style.css?v=20261121a">
-<link rel="stylesheet" href="../../paper.css?v=20261121a">
-<script src="../../prefs.js?v=20261121a" data-static></script>
+<link rel="stylesheet" href="../../style.css?v=20261222a">
+<link rel="stylesheet" href="../../paper.css?v=20261222a">
+<script src="../../prefs.js?v=20261222a" data-static></script>
 </head>
 <body class="wu-body">
 <header class="wu-hero">
@@ -55,6 +55,6 @@
     <nav class="wu-route" aria-label="The route"><p>The route</p><ol><li><a href="#step-1"><b>1</b><span>interlock-witness.zip and its policy docs</span></a></li><li><a href="#step-2"><b>2</b><span>Parse the capture without tshark</span></a></li><li><a href="#step-3"><b>3</b><span>Replay the policy in strict wire order</span></a></li><li><a href="#step-4"><b>4</b><span>Score the unsafe writes and hash the witness</span></a></li></ol></nav>
   </aside>
 </div>
-<script src="../wu.js?v=20261121a" defer></script>
+<script src="../wu.js?v=20261222a" defer></script>
 </body>
 </html>

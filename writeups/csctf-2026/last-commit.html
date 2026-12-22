@@ -8,9 +8,9 @@
 <title>Last Commit (Forensics writeup) | Theodore Garcia</title>
 <meta name="description" content="The SQLite WAL kept every committed state, so replaying it commit by commit gave the export exactly as it stood when LR-731 flipped to COMPLETED at frame 5. Only a frame with a non-zero database size commits the page images before it, and the replay has to stop at the job&#x27;s commit, because the tampering was undone two commits later.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../style.css?v=20261121a">
-<link rel="stylesheet" href="../../paper.css?v=20261121a">
-<script src="../../prefs.js?v=20261121a" data-static></script>
+<link rel="stylesheet" href="../../style.css?v=20261222a">
+<link rel="stylesheet" href="../../paper.css?v=20261222a">
+<script src="../../prefs.js?v=20261222a" data-static></script>
 </head>
 <body class="wu-body">
 <header class="wu-hero">
@@ -55,6 +55,6 @@
     <nav class="wu-route" aria-label="The route"><p>The route</p><ol><li><a href="#step-1"><b>1</b><span>last-commit.zip and its export profile</span></a></li><li><a href="#step-2"><b>2</b><span>Parse the WAL by hand</span></a></li><li><a href="#step-3"><b>3</b><span>Rebuild each commit and hash the export</span></a></li><li><a href="#step-4"><b>4</b><span>Export at the first COMPLETED commit</span></a></li></ol></nav>
   </aside>
 </div>
-<script src="../wu.js?v=20261121a" defer></script>
+<script src="../wu.js?v=20261222a" defer></script>
 </body>
 </html>

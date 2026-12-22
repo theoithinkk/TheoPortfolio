@@ -8,9 +8,9 @@
 <title>Internal Trouble (Web writeup) | Theodore Garcia</title>
 <meta name="description" content="The Is Website Down checker fetched URLs from the server side and its loopback denylist missed IPv6, so http://[::1]:3001 reached the internal dashboard. The internal monitor on port 3001 is only reachable from the server and is protected by a weak loopback denylist that matches IPv4 literals only. Reaching it as http://[::1]:3001 (or any hostname resolving to 127.0.0.1) bypasses the filter, and the dashboard screenshot carries the flag in its EXIF data.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../style.css?v=20261121a">
-<link rel="stylesheet" href="../../paper.css?v=20261121a">
-<script src="../../prefs.js?v=20261121a" data-static></script>
+<link rel="stylesheet" href="../../style.css?v=20261222a">
+<link rel="stylesheet" href="../../paper.css?v=20261222a">
+<script src="../../prefs.js?v=20261222a" data-static></script>
 </head>
 <body class="wu-body">
 <header class="wu-hero">
@@ -54,6 +54,6 @@
     <nav class="wu-route" aria-label="The route"><p>The route</p><ol><li><a href="#step-1"><b>1</b><span>Is Website Down checker</span></a></li><li><a href="#step-2"><b>2</b><span>Probe port 3001 through /fetch</span></a></li><li><a href="#step-3"><b>3</b><span>Bypass the SSRF allow/deny filter</span></a></li><li><a href="#step-4"><b>4</b><span>Read the flag from the EXIF data</span></a></li></ol></nav>
   </aside>
 </div>
-<script src="../wu.js?v=20261121a" defer></script>
+<script src="../wu.js?v=20261222a" defer></script>
 </body>
 </html>
