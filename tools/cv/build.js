@@ -84,7 +84,7 @@ function docxDoc(d) {
     }
   }
   return new Document({
-    creator: d.name, title: `${d.name}`,
+    creator: "Theodore Garcia", lastModifiedBy: "Theodore Garcia", title: `${d.name}`,
     styles: { default: { document: { run: { font: "Times New Roman", size: HP } } } },
     numbering: { config: [{ reference: "dot", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
       style: { paragraph: { indent: { left: 300, hanging: 200 } } } }] }] },

@@ -105,6 +105,14 @@ const huawei = {
   role: "Best Trainee Award (one of five, one per group)", when: "Nov 2026",
   bullets: ["Selected from 300+ applicants; pitched BuyBye, a connected checkout system for shoppers and store owners, in the Retail and Hospitality track."],
 };
+const hackforgov = {
+  org: "HackForGov 5, CERT-PH and DICT", where: "",
+  role: "Excellent Performer (individual award, National Capital Region leg)", when: "Dec 2026",
+  bullets: [
+    "National Capital Region leg (14 Dec 2026): 4th place with team Del4Shell.",
+    "National finals (17 Dec 2026): 6th place with wildcard team R00TL3SS, with the 5th highest individual score.",
+  ],
+};
 const csctf = {
   org: "CSCTF 2026, Chronos Security", where: "Online",
   role: "44th of 609 teams (top 8%)", when: "Nov 2026",
@@ -181,7 +189,7 @@ module.exports = {
     sections: [
       { title: "Education", entries: [dlsu] },
       { title: "Certifications", lines: [["Certified", certs]] },   // earned only; no in-progress items (Theo, 2026-11-13)
-      // One page: the same facts as the CV, fewer bullets. Galicious and Pablings are in the CV only.
+      // One page: the same facts as the CV, fewer bullets. Galicious, Pablings and PINK+ CTF are in the CV only.
       { title: "Projects", entries: [
         { ...darkhole, bullets: [darkhole.bullets[0],
           "Validated scanner output by hand and chained five weaknesses (exposed .git, hardcoded credentials, SQL injection, cron command injection, sudo via password reuse) into root.",
@@ -194,9 +202,9 @@ module.exports = {
         { ...pinoyflex, bullets: ["Five-person full-stack fitness community app; secured with bcrypt hashing, hardened session cookies, role-based access control, rate limiting and non-enumerating login errors."] },
       ] },
       { title: "Competitions and Awards", lines: [
+        ["HackForGov 5, CERT-PH and DICT (Dec 2026)", "Excellent Performer, 4th team (NCR); 6th team, 5th individual (finals)"],
         ["Huawei Future Innovators Camp (Nov 2026)", "Best Trainee Award, one of five; selected from 300+ applicants"],
         ["CSCTF 2026, Chronos Security (Nov 2026)", "44th of 609 teams (top 8%)"],
-        ["PINK+ CTF (Nov 2026)", "66th of 589 teams (top 12%)"],
         ["Packet Capture: Beyond the Network CTF (Oct 2026)", "15th of 164 teams (top 10%); 16 published writeups"],
         ["K17 CTF 2026, UNSW Security Society (Sep 2026)", "152nd of 682 teams (top 23%) with Team SlayTheFlagII"],
         ["ISO 2026 CTF: Uncharted Knowledge, DLSU (Sep 2026)", "2nd place"],
@@ -220,7 +228,7 @@ module.exports = {
       ] },
       // promptathon and voip are left out of the CV at Theo's request (2026-11-13); kept above as sourced facts.
       { title: "Projects", entries: [darkhole, auditbridge, sinag, galicious, pinoyflex, pablings, uipath] },
-      { title: "Competitions and Awards", entries: [huawei, csctf, pinkctf, packet, k17, isoctf] },
+      { title: "Competitions and Awards", entries: [hackforgov, huawei, csctf, pinkctf, packet, k17, isoctf] },
       { title: "Leadership Experience", entries: [isoofficer, lscs, sprint, csg, acm] },
       { title: "Skills", lines: [["GRC and privacy", skills.grc], ["Cloud and AI", skills.cloud], ["Offensive security", skills.offsec], ["Languages", skills.code], ["Tools and frameworks", skills.tools]] },
     ],
