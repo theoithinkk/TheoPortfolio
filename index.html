@@ -293,6 +293,21 @@
         </div>
       </article>
 
+      <article class="prow" data-tags="security dev">
+        <div class="prow-media"><img src="img/proj-redactshot.webp" alt="RedactShot review window: an AWS credentials page with example values, the sensitive ones covered by black boxes, with the note 11 redacted, click a box to toggle it" loading="lazy"></div>
+        <div class="prow-body">
+          <p class="prow-kicker">Personal · Python · Windows OCR · AWS</p>
+          <h3>RedactShot</h3>
+          <p class="prow-sum">A Windows screenshot tool that finds credentials and personal data in a capture and covers them before the image is copied or saved.</p>
+          <ul>
+            <li>Looks for AWS keys, account IDs and ARNs, GitHub and Slack tokens, card numbers, emails and phone numbers, plus QR codes that hold an MFA seed or a Wi-Fi password.</li>
+            <li>Reads the text with the OCR built into Windows, so nothing is uploaded. The unredacted capture never touches the disk, and every box is shown for review before export.</li>
+            <li>Measured on 152 synthetic test screens: secrets not fully covered fell from 432 to 29 of 4,486 after I repaired broken OCR rows. The README lists what it still misses.</li>
+          </ul>
+          <p class="prow-links"><a href="https://github.com/theoithinkk/RedactShot" target="_blank" rel="noopener">Code <i class="ii ii-ext" aria-hidden="true"></i></a></p>
+        </div>
+      </article>
+
       <article class="prow" data-tags="ai dev">
         <div class="prow-media"><img src="img/proj-hulog.webp" alt="Hulog title card: a buyer who missed installment 16 of 48 sees the date their grace period ends" loading="lazy"></div>
         <div class="prow-body">

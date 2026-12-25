@@ -269,6 +269,25 @@
       </div>
     </article>
 
+    <article class="case" data-watch>
+      <figure class="case-art polaroid-wrap">
+        <div class="polaroid" style="--r:2deg"><img src="img/proj-redactshot.webp" width="645" height="403" alt="RedactShot review window: an AWS credentials page with example values, the sensitive ones covered by black boxes, with the note 11 redacted, click a box to toggle it" loading="lazy"></div>
+        <span class="tag t1 red" style="--i:1">Covered before it's copied</span>
+        <span class="tag t3" style="--i:2">Nothing uploaded</span>
+      </figure>
+      <div class="case-body">
+        <h3>RedactShot</h3>
+        <p class="case-meta">Personal · Python · Windows OCR · AWS</p>
+        <p class="case-sum">A Windows screenshot tool that finds credentials and personal data in a capture and covers them before the image is copied or saved.</p>
+        <ul>
+          <li>Looks for AWS keys, account IDs and ARNs, GitHub and Slack tokens, card numbers, emails and phone numbers, plus QR codes that hold an MFA seed or a Wi-Fi password.</li>
+          <li>Reads the text with the OCR built into Windows, so nothing is uploaded. The unredacted capture never touches the disk, and every box is shown for review before export.</li>
+          <li>Measured on 152 synthetic test screens: secrets not fully covered fell from 432 to 29 of 4,486 after I repaired broken OCR rows. The README lists what it still misses.</li>
+        </ul>
+        <p class="links"><a href="https://github.com/theoithinkk/RedactShot" target="_blank" rel="noopener">Code <i class="ii ii-ext" aria-hidden="true"></i></a></p>
+      </div>
+    </article>
+
     <h3 class="mini-h">More from the workbench</h3>
     <div class="cards">
       <article class="card" style="--r:-1deg">
